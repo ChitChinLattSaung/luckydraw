@@ -1320,7 +1320,6 @@
       }
     }
 
-    // Remove previous winner(s) from the active wheel pool right when starting the next spin
     function purgePendingWinnersFromWheelPool() {
       const pending = getPendingRemoveSet();
       if (pending.size === 0) return;
@@ -1336,7 +1335,6 @@
       drawWheel();
     }
 
-    // Eligible candidates that have NOT already won in the current phase
     function getEligibleCandidates() {
       const wonSet = getWonKeysSet();
       return getActivePool().filter(p => !wonSet.has(p.key));
@@ -1348,7 +1346,6 @@
         ? [...eligible]
         : eligible.slice(0, MAX_VISUAL_SLICES);
 
-      // Keep the latest winner on the Wheel until the next spin removes them
       const lastWon = getLastWonStaff();
       if (lastWon && !base.some(item => item.key === lastWon.key)) {
         if (base.length >= MAX_VISUAL_SLICES) {
@@ -1360,7 +1357,6 @@
       return base;
     }
 
-    // Exact slice index currently directly under the top pointer (-Math.PI / 2)
     function getSliceIndexAtTopPointer(angle, sliceCount) {
       if (sliceCount <= 0) return 0;
       const twoPi = Math.PI * 2;

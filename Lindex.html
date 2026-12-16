@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Early Dawn Microfinance Co., Ltd. • Christmas &amp; New Year Lucky Draw</title>
+  <style>
+    :root {
+      --bg-dark: #091711;
+      --bg-card: linear-gradient(155deg, rgba(22, 58, 41, 0.94), rgba(46, 15, 21, 0.92));
+      --gold: #f6c453;
+      --gold-bright: #ffe082;
+      --gold-soft: rgba(246, 196, 83, 0.18);
+      --crimson: #c92a2a;
+      --crimson-bright: #e03131;
+      --emerald: #1b6b43;
+      --text: #f8f9fa;
+      --muted: #cde0d6;
+      --border: rgba(246, 196, 83, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(185, 28, 28, 0.46) 0%, rgba(185, 28, 28, 0) 44%),
+        radial-gradient(circle at 82% 14%, rgba(21, 128, 61, 0.48) 0%, rgba(21, 128, 61, 0) 46%),
+        radial-gradient(circle at 50% 42%, rgba(127, 29, 29, 0.24) 0%, rgba(14, 43, 29, 0.85) 55%, var(--bg-dark) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 14px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -14px;
+      color: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(106vh) rotate(360deg); }
+    }
+
+    /* Full-Screen Confetti Layer */
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* --- Surprise Banner Overlay --- */
+    .surprise-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 15, 11, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 9990;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .surprise-overlay.show {
+      display: flex;
+      animation: fadeInOverlay 0.35s ease;
+    }
+
+    @keyframes fadeInOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .surprise-card {
+      max-width: 540px;
+      width: 100%;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 212, 59, 0.28), transparent 65%),
+        linear-gradient(155deg, #5c141e, #153d2a);
+      border: 2px solid var(--gold-bright);
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 212, 59, 0.3);
+      animation: popSurprise 0.45s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+
+    @keyframes popSurprise {
+      from { transform: scale(0.75); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .surprise-gift {
+      font-size: 56px;
+      margin-bottom: 10px;
+      animation: giftBounce 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes giftBounce {
+      from { transform: translateY(0) rotate(-6deg) scale(1); }
+      to { transform: translateY(-10px) rotate(6deg) scale(1.12); }
+    }
+
+    .surprise-tag {
+      display: inline-block;
+      background: rgba(255, 212, 59, 0.2);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .surprise-title {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 900;
+      color: #fff9db;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.65);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .surprise-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- 3D Header & Christmas Figures --- */
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+      perspective: 900px;
+    }
+
+    .header-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 3.5vw, 38px);
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .title-block {
+      max-width: 780px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(201, 42, 42, 0.32), rgba(27, 107, 67, 0.34));
+      color: var(--gold-bright);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    h1 {
+      font-size: clamp(22px, 3.3vw, 34px);
+      line-height: 1.38;
+      color: var(--gold-bright);
+      text-shadow: 0 3px 0 #7a1c1c, 0 8px 22px rgba(0, 0, 0, 0.58);
+      margin-bottom: 6px;
+    }
+
+    .title-line-1,
+    .title-line-2 {
+      display: block;
+      letter-spacing: 0.4px;
+      word-spacing: 3px;
+    }
+
+    /* 3D Christmas Tree */
+    .scene-3d {
+      width: 96px;
+      height: 112px;
+      perspective: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tree-3d {
+      position: relative;
+      width: 78px;
+      height: 98px;
+      transform-style: preserve-3d;
+      animation: treeSway3D 4.2s ease-in-out infinite;
+    }
+
+    @keyframes treeSway3D {
+      0%, 100% { transform: rotateY(-14deg) rotateX(4deg); }
+      50% { transform: rotateY(14deg) rotateX(-4deg); }
+    }
+
+    .tree-star {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(16px);
+      font-size: 20px;
+      filter: drop-shadow(0 0 10px #ffd43b);
+      animation: starPulse 1.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes starPulse {
+      from { transform: translateX(-50%) translateZ(16px) scale(0.95); }
+      to { transform: translateX(-50%) translateZ(22px) scale(1.15); }
+    }
+
+    .tree-tier {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .tier-1 {
+      top: 14px;
+      border-left-width: 22px;
+      border-right-width: 22px;
+      border-bottom: 32px solid #2b8a3e;
+      transform: translateX(-50%) translateZ(6px);
+    }
+
+    .tier-2 {
+      top: 34px;
+      border-left-width: 30px;
+      border-right-width: 30px;
+      border-bottom: 36px solid #237032;
+      transform: translateX(-50%) translateZ(10px);
+    }
+
+    .tier-3 {
+      top: 56px;
+      border-left-width: 38px;
+      border-right-width: 38px;
+      border-bottom: 38px solid #1b5e20;
+      transform: translateX(-50%) translateZ(14px);
+    }
+
+    .tree-trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateZ(4px);
+      width: 16px;
+      height: 12px;
+      background: linear-gradient(90deg, #5c3a21, #8d5b36, #4a2e19);
+      border-radius: 2px;
+    }
+
+    .ornament {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      transform: translateZ(18px);
+      animation: blinkLight 1.2s infinite alternate;
+    }
+
+    .o-red { background: #ff4d4d; top: 48px; left: 26px; box-shadow: 0 0 6px #ff4d4d; }
+    .o-gold { background: #ffd43b; top: 66px; right: 24px; box-shadow: 0 0 6px #ffd43b; animation-delay: 0.3s; }
+    .o-blue { background: #4dabf7; top: 76px; left: 32px; box-shadow: 0 0 6px #4dabf7; animation-delay: 0.6s; }
+
+    @keyframes blinkLight {
+      from { opacity: 0.55; transform: translateZ(18px) scale(0.9); }
+      to { opacity: 1; transform: translateZ(22px) scale(1.2); }
+    }
+
+    /* 3D Santa Claus */
+    .santa-3d {
+      position: relative;
+      width: 82px;
+      height: 100px;
+      transform-style: preserve-3d;
+      animation: santaBounce3D 2.8s ease-in-out infinite;
+    }
+
+    @keyframes santaBounce3D {
+      0%, 100% { transform: translateY(0px) rotateY(10deg); }
+      50% { transform: translateY(-7px) rotateY(-10deg); }
+    }
+
+    .santa-hat {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(14px);
+      width: 0;
+      height: 0;
+      border-left: 20px solid transparent;
+      border-right: 20px solid transparent;
+      border-bottom: 28px solid #e03131;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+    }
+
+    .santa-pom {
+      position: absolute;
+      top: 0px;
+      right: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset -2px -2px 4px #ced4da;
+      transform: translateZ(20px);
+    }
+
+    .santa-face {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(16px);
+      width: 38px;
+      height: 30px;
+      background: radial-gradient(circle at 35% 30%, #ffe0bd, #e6b08a);
+      border-radius: 16px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .santa-eye-l, .santa-eye-r {
+      position: absolute;
+      top: 9px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #1a1a1a;
+    }
+    .santa-eye-l { left: 10px; }
+    .santa-eye-r { right: 10px; }
+
+    .santa-nose {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(4px);
+      width: 7px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ff6b6b;
+    }
+
+    .santa-beard {
+      position: absolute;
+      top: 46px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(18px);
+      width: 44px;
+      height: 24px;
+      background: radial-gradient(circle at 50% 20%, #ffffff, #e9ecef);
+      border-radius: 6px 6px 22px 22px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .santa-suit {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(10px);
+      width: 52px;
+      height: 30px;
+      background: linear-gradient(180deg, #e03131, #a61e1e);
+      border-radius: 14px 14px 10px 10px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .santa-belt {
+      position: absolute;
+      top: 12px;
+      width: 100%;
+      height: 6px;
+      background: #212529;
+    }
+
+    .santa-buckle {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border: 2px solid #ffd43b;
+      border-radius: 2px;
+    }
+
+    /* --- Stats Bar --- */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-value { font-size: 21px; font-weight: 700; color: var(--gold); margin-top: 3px; }
+    .stat-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* --- Wheel Stage --- */
+    .wheel-stage {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(201, 42, 42, 0.34), transparent 52%),
+        radial-gradient(circle at 88% 80%, rgba(27, 107, 67, 0.40), transparent 54%),
+        linear-gradient(135deg, #4b141c 0%, #163b29 52%, #591620 100%);
+      border: 2px solid var(--gold);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: minmax(280px, 410px) 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .wheel-stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: min(365px, 84vw);
+      height: min(365px, 84vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      transform-origin: 50% 0%;
+      z-index: 6;
+      width: 0;
+      height: 0;
+      border-left: 18px solid transparent;
+      border-right: 18px solid transparent;
+      border-top: 36px solid #ffd466;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.7));
+      transition: transform 0.06s ease-out;
+    }
+
+    .wheel-pointer.tick-kick {
+      transform: translateX(-50%) rotate(-18deg);
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      cursor: grab;
+      box-shadow: 0 0 0 8px var(--gold), 0 0 0 12px #8f1d1d, 0 16px 32px rgba(0, 0, 0, 0.55);
+      transition: box-shadow 0.35s ease;
+    }
+
+    #wheelCanvas.spinning-glow {
+      box-shadow: 0 0 0 8px #ffe066, 0 0 0 13px #c92a2a, 0 0 36px rgba(255, 212, 59, 0.65);
+    }
+
+    #wheelCanvas.locked {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    #wheelCanvas:active:not(.locked) {
+      cursor: grabbing;
+    }
+
+    .wheel-center-cap {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff9db, var(--gold));
+      color: #16241c;
+      font-weight: 900;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      border: 3px solid #8f1d1d;
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    .wheel-touch-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--gold-bright);
+      margin-top: 10px;
+      opacity: 0.92;
+    }
+
+    .stage-side {
+      text-align: center;
+      width: 100%;
+    }
+
+    .spotlight-label {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .spotlight-box {
+      background: linear-gradient(145deg, rgba(64, 15, 23, 0.62), rgba(14, 42, 29, 0.66));
+      border: 2px dashed var(--gold);
+      border-radius: 18px;
+      padding: 24px 18px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .spotlight-box.rolling-tension {
+      border-style: solid;
+      border-color: #ff922b;
+      box-shadow: 0 0 24px rgba(255, 146, 43, 0.32), inset 0 0 18px rgba(255, 212, 59, 0.1);
+    }
+
+    .spotlight-box.winner-active {
+      border-style: solid;
+      border-color: #ffe066;
+      box-shadow: 0 0 32px rgba(255, 212, 59, 0.45), inset 0 0 22px rgba(255, 212, 59, 0.16);
+    }
+
+    .spot-id {
+      font-size: clamp(15px, 2.1vw, 20px);
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.6px;
+    }
+
+    .spot-name {
+      font-size: clamp(24px, 4.2vw, 38px);
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+      display: inline-block;
+    }
+
+    .spot-name.pulse-winner {
+      animation: winnerZoomPulse 1.15s ease-in-out infinite alternate;
+      color: #fff9db;
+      text-shadow: 0 0 14px rgba(255, 212, 59, 0.85), 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    @keyframes winnerZoomPulse {
+      0% { transform: scale(0.92); }
+      100% { transform: scale(1.16); }
+    }
+
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .selector-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    select {
+      background: #142b20;
+      color: #fff;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: translateY(0); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(201, 42, 42, 0.42);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd466, var(--gold));
+      color: #1a241e;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, rgba(27, 107, 67, 0.55), rgba(201, 42, 42, 0.35));
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-danger {
+      background: rgba(224, 49, 49, 0.24);
+      color: #ffc9c9;
+      border: 1px solid rgba(224, 49, 49, 0.5);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel h2 {
+      font-size: 17px;
+      color: var(--gold);
+    }
+
+    .live-badge {
+      font-size: 12px;
+      background: rgba(81, 207, 102, 0.18);
+      color: #8ce99a;
+      border: 1px solid rgba(81, 207, 102, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    textarea {
+      width: 100%;
+      height: 255px;
+      background: rgba(0, 0, 0, 0.32);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .panel-actions button {
+      padding: 8px 13px;
+      font-size: 13px;
+    }
+
+    .winners-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      background: rgba(0, 0, 0, 0.28);
+      border-left: 3px solid var(--gold);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin: 10px 0 8px;
+    }
+
+    .winners-list {
+      max-height: 215px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 9px;
+      padding-right: 4px;
+    }
+
+    .winner-item {
+      background: linear-gradient(135deg, rgba(201, 42, 42, 0.18), rgba(27, 107, 67, 0.22));
+      border: 1px solid rgba(246, 196, 83, 0.28);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .winner-item.top-prize {
+      background: linear-gradient(135deg, rgba(246, 196, 83, 0.26), rgba(201, 42, 42, 0.28));
+      border-color: var(--gold);
+    }
+
+    .winner-rank {
+      background: var(--gold);
+      color: #16231b;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .winner-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .winner-id {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .winner-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Surprise Modal (Only shown after 23 regular prizes finish) -->
+  <div class="surprise-overlay" id="surpriseOverlay" role="dialog" aria-modal="true">
+    <div class="surprise-card">
+      <div class="surprise-gift">🎁✨</div>
+      <div class="surprise-tag">SURPRISE BONUS ROUND</div>
+      <div class="surprise-title">CEO,CFO,COO and SMTs Secret Prizes (6 ဆု) ထပ်ရှိပါသေးတယ်!</div>
+      <p class="surprise-desc">
+        ပုံမှန် Lucky Draw ၂၃ ဆု ပြီးဆုံးသွားပါပြီ။<br />
+        အခု <strong>CEO, CFO, COO, Head of Internal Audit, Head of ICT</strong> နဲ့ <strong>Head of Talent &amp; Facilities Management</strong> တို့ရဲ့ Secret Prize ၆ ဆုကို ဝန်ထမ်းအားလုံးအတွက် ပြန်ပြီး Surprise Gift ဖောက်ပေးသွားပါမယ်!
+      </p>
+      <button class="btn-gold" id="startSurpriseBtn" style="padding: 12px 24px; font-size: 15px;">
+        🎉 Surprise Secret Prizes ဖောက်မည်!
+      </button>
+    </div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="badge">🎄 LUCKY DRAW • Christmas &amp; New Year Lucky Draw Celebration</div>
+      <div class="header-showcase">
+        <div class="scene-3d" aria-hidden="true">
+          <div class="tree-3d">
+            <div class="tree-star">⭐</div>
+            <div class="tree-tier tier-1"></div>
+            <div class="tree-tier tier-2"></div>
+            <div class="tree-tier tier-3"></div>
+            <div class="ornament o-red"></div>
+            <div class="ornament o-gold"></div>
+            <div class="ornament o-blue"></div>
+            <div class="tree-trunk"></div>
+          </div>
+        </div>
+
+        <div class="title-block">
+          <h1>
+            <span class="title-line-1">Early Dawn Microfinance Co., Ltd.</span>
+            <span class="title-line-2">🎅 "Christmas &amp; New Year Lucky Draw" 🎄</span>
+          </h1>
+        </div>
+
+        <div class="scene-3d" aria-hidden="true">
+          <div class="santa-3d">
+            <div class="santa-hat"></div>
+            <div class="santa-pom"></div>
+            <div class="santa-face">
+              <div class="santa-eye-l"></div>
+              <div class="santa-eye-r"></div>
+              <div class="santa-nose"></div>
+            </div>
+            <div class="santa-beard"></div>
+            <div class="santa-suit">
+              <div class="santa-belt"></div>
+              <div class="santa-buckle"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-label">Total Staff</div>
+        <div class="stat-value" id="totalCount">0</div>
+        <div class="stat-sub" id="inputLiveHint">Synced with Staff List</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Next Prize</div>
+        <div class="stat-value" id="nextPrizeStat">#23</div>
+        <div class="stat-sub" id="nextPrizeSub">#1 to #23</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Drawn So Far</div>
+        <div class="stat-value" id="drawnCount">0 / 23</div>
+        <div class="stat-sub" id="drawnSub">Winners Selected</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Remaining Pool</div>
+        <div class="stat-value" id="remainingCount">0</div>
+        <div class="stat-sub" id="poolLiveHint">Available in Wheel</div>
+      </div>
+    </section>
+
+    <section class="wheel-stage">
+      <div>
+        <div class="wheel-wrapper" id="wheelWrapper">
+          <div class="wheel-pointer" id="wheelPointer"></div>
+          <canvas id="wheelCanvas" width="440" height="440"></canvas>
+          <div class="wheel-center-cap" id="centerSpinCap">🎄 SPIN</div>
+        </div>
+        <p class="wheel-touch-hint" id="wheelHint">👆 Wheel ကို တိုက်ရိုက် နှိပ် (သို့) ဖမ်းဆွဲပြီး လှည့်နိုင်ပါသည်</p>
+      </div>
+
+      <div class="stage-side">
+        <div class="spotlight-label" id="spotlightStatus">မဲအမှတ် (#23) မှ စတင်ဖောက်ရန် အဆင်သင့်ဖြစ်ပါပြီ</div>
+        <div class="spotlight-box" id="spotlightBox">
+          <div class="spot-id" id="spotId">CHRISTMAS &amp; NEW YEAR 2026</div>
+          <div class="spot-name" id="spotName">🎡 Ready to Spin!</div>
+        </div>
+
+        <div class="selector-bar">
+          <div class="selector-group">
+            <label for="prizeSelect">🎯 မဲအမှတ်:</label>
+            <select id="prizeSelect"></select>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-primary" id="spinOneBtn">🎡 Wheel လှည့်မည် (မဲ #23)</button>
+          <button class="btn-gold" id="drawAllBtn">⚡ ကျန်မဲအားလုံး (#23 → #1) ဖောက်မည်</button>
+          <button class="btn-gold" id="surpriseRevealBtn" style="display: none;">🎁 CEO,CFO,COO and SMTs Secret Prizes ဖွင့်မည်!</button>
+          <button class="btn-secondary" id="sfxToggleBtn">🔔 SFX: ON</button>
+          <button class="btn-secondary" id="fullScreenBtn">🖥️ Full Screen</button>
+          <button class="btn-danger" id="resetBtn">🔄 Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-header">
+          <h2>📋 ဝန်ထမ်းစာရင်း (Staff ID, Name)</h2>
+          <span class="live-badge" id="liveListCounter">Live Input: 100 Staff</span>
+        </div>
+        <textarea id="participantsInput" placeholder="EMP-001, Aung Kyaw&#10;EMP-002, Su Su&#10;..."></textarea>
+        <div class="panel-actions">
+          <button class="btn-secondary" id="loadSampleBtn">🔢 1–100 Sample (ID + Name)</button>
+          <button class="btn-secondary" id="applyListBtn">✅ စာရင်း အသုံးပြုမည်</button>
+        </div>
+        <p class="hint">
+          Staff list မှာ ဝန်ထမ်းမရှိရင် မဲဖောက်လို့ မရပါ။ စာရင်းထည့်/ပြင်ပြီး <strong>"စာရင်း အသုံးပြုမည်"</strong> ကို နှိပ်မှ မဲဖောက်နိုင်ပါမယ်။
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>🏆 ကံထူးရှင် စာရင်း (#1 to #23)</h2>
+          <button class="btn-gold" id="exportCsvBtn" style="padding: 6px 12px; font-size: 12px;">📥 Export CSV (Excel)</button>
+        </div>
+
+        <div class="winners-list" id="winnersListSec1"></div>
+        <p class="hint" id="emptySec1Hint">မဲဖောက်ထားသူ မရှိသေးပါ။</p>
+
+        <div id="secretWinnersBlock" style="display: none;">
+          <div class="winners-section-title">🌟 Surprise:CEO,CFO,COO and SMTs Secret Prizes (6 ဆု)</div>
+          <div class="winners-list" id="winnersListSec2"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const REGULAR_PRIZES_TOTAL = 23;
+    const DRAMATIC_SPIN_TURNS = 9;
+    const DRAMATIC_SPIN_MS = 6500;
+    const MAX_VISUAL_SLICES = 40;
+
+    const SMT_SECRET_PRIZES = [
+      { id: "SMT-1", title: "CEO's Secret Prize" },
+      { id: "SMT-2", title: "CFO's Secret Prize" },
+      { id: "SMT-3", title: "COO's Secret Prize" },
+      { id: "SMT-4", title: "Head of Internal Audit's Secret Prize" },
+      { id: "SMT-5", title: "Head of ICT's Secret Prize" },
+      { id: "SMT-6", title: "Head of Talent & Facilities Management's Secret Prize" }
+    ];
+
+    let phase = "regular";
+    let participants = [];
+    let poolRegular = [];
+    let poolSecret = [];
+    let winnersRegular = new Map();
+    let winnersSecret = new Map();
+
+    // Prevent winning twice in the same round, keep the latest winner on the Wheel/Board
+    // until the NEXT spin starts, at which point previous winners are removed from the pool.
+    let wonKeysRegular = new Set();
+    let wonKeysSecret = new Set();
+    let pendingRemoveKeysRegular = new Set();
+    let pendingRemoveKeysSecret = new Set();
+    let lastWonStaffRegular = null;
+    let lastWonStaffSecret = null;
+
+    let isDrawing = false;
+    let sfxEnabled = true;
+    let currentWheelAngle = 0;
+
+    // --- Background Non-Stop 5 Christmas Songs Engine (No Screen UI) ---
+    const BACKGROUND_5_SONGS = [
+      [
+        { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.56 },
+        { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.56 },
+        { f: 659.25, d: 0.28 }, { f: 783.99, d: 0.28 }, { f: 523.25, d: 0.40 },
+        { f: 587.33, d: 0.16 }, { f: 659.25, d: 0.85 },
+        { f: 698.46, d: 0.28 }, { f: 698.46, d: 0.28 }, { f: 698.46, d: 0.40 },
+        { f: 698.46, d: 0.16 }, { f: 698.46, d: 0.28 }, { f: 659.25, d: 0.28 },
+        { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 },
+        { f: 587.33, d: 0.28 }, { f: 587.33, d: 0.28 }, { f: 659.25, d: 0.28 },
+        { f: 587.33, d: 0.56 }, { f: 783.99, d: 0.70 }
+      ],
+      [
+        { f: 523.25, d: 0.34 }, { f: 698.46, d: 0.34 }, { f: 698.46, d: 0.18 },
+        { f: 783.99, d: 0.18 }, { f: 698.46, d: 0.18 }, { f: 659.25, d: 0.18 },
+        { f: 587.33, d: 0.34 }, { f: 587.33, d: 0.34 }, { f: 587.33, d: 0.34 },
+        { f: 783.99, d: 0.34 }, { f: 783.99, d: 0.18 }, { f: 880.00, d: 0.18 },
+        { f: 783.99, d: 0.18 }, { f: 698.46, d: 0.18 }, { f: 659.25, d: 0.34 },
+        { f: 523.25, d: 0.34 }, { f: 523.25, d: 0.34 }, { f: 880.00, d: 0.34 },
+        { f: 880.00, d: 0.18 }, { f: 987.77, d: 0.18 }, { f: 880.00, d: 0.18 },
+        { f: 783.99, d: 0.18 }, { f: 698.46, d: 0.34 }, { f: 587.33, d: 0.34 },
+        { f: 523.25, d: 0.18 }, { f: 523.25, d: 0.18 }, { f: 587.33, d: 0.34 },
+        { f: 783.99, d: 0.34 }, { f: 659.25, d: 0.34 }, { f: 698.46, d: 0.90 }
+      ],
+      [
+        { f: 783.99, d: 0.42 }, { f: 698.46, d: 0.16 }, { f: 659.25, d: 0.30 },
+        { f: 587.33, d: 0.30 }, { f: 523.25, d: 0.30 }, { f: 587.33, d: 0.30 },
+        { f: 659.25, d: 0.30 }, { f: 523.25, d: 0.30 }, { f: 587.33, d: 0.16 },
+        { f: 659.25, d: 0.16 }, { f: 698.46, d: 0.16 }, { f: 587.33, d: 0.16 },
+        { f: 659.25, d: 0.42 }, { f: 587.33, d: 0.16 }, { f: 523.25, d: 0.30 },
+        { f: 493.88, d: 0.30 }, { f: 523.25, d: 0.72 }
+      ],
+      [
+        { f: 1046.50, d: 0.45 }, { f: 987.77, d: 0.34 }, { f: 880.00, d: 0.18 },
+        { f: 783.99, d: 0.65 }, { f: 698.46, d: 0.24 }, { f: 659.25, d: 0.45 },
+        { f: 587.33, d: 0.45 }, { f: 523.25, d: 0.75 }, { f: 783.99, d: 0.25 },
+        { f: 880.00, d: 0.65 }, { f: 880.00, d: 0.25 }, { f: 987.77, d: 0.65 },
+        { f: 987.77, d: 0.25 }, { f: 1046.50, d: 0.90 }
+      ],
+      [
+        { f: 783.99, d: 0.55 }, { f: 880.00, d: 0.22 }, { f: 783.99, d: 0.38 },
+        { f: 659.25, d: 0.90 }, { f: 783.99, d: 0.55 }, { f: 880.00, d: 0.22 },
+        { f: 783.99, d: 0.38 }, { f: 659.25, d: 0.90 }, { f: 1174.66, d: 0.72 },
+        { f: 1174.66, d: 0.38 }, { f: 987.77, d: 0.90 }, { f: 1046.50, d: 0.72 },
+        { f: 1046.50, d: 0.38 }, { f: 783.99, d: 1.00 }
+      ]
+    ];
+
+    let audioCtx = null;
+    let bgSongLoopStarted = false;
+    let bgSongIdx = 0;
+    let bgNoteIdx = 0;
+    let bgTimer = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playBackgroundNote(freq, duration) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0008, now);
+      gain.gain.linearRampToValueAtTime(0.032, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0004, now + duration * 1.25);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration * 1.3);
+    }
+
+    function stepBackground5Songs() {
+      const notes = BACKGROUND_5_SONGS[bgSongIdx];
+      if (bgNoteIdx >= notes.length) {
+        bgSongIdx = (bgSongIdx + 1) % BACKGROUND_5_SONGS.length;
+        bgNoteIdx = 0;
+      }
+      const n = BACKGROUND_5_SONGS[bgSongIdx][bgNoteIdx];
+      playBackgroundNote(n.f, n.d);
+      bgNoteIdx++;
+      bgTimer = setTimeout(stepBackground5Songs, n.d * 1000);
+    }
+
+    function startBackground5SongsNonStop() {
+      ensureAudioCtx();
+      if (bgSongLoopStarted) return;
+      bgSongLoopStarted = true;
+      clearTimeout(bgTimer);
+      stepBackground5Songs();
+    }
+
+    ["pointerdown", "keydown", "touchstart"].forEach(evt => {
+      window.addEventListener(evt, startBackground5SongsNonStop, { once: true, passive: true });
+    });
+
+    // --- Full-Screen Mega Confetti Fireworks Engine ---
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    const CONFETTI_COLORS = [
+      "#ffd43b", "#ff4d4d", "#51cf66", "#4dabf7",
+      "#f783ac", "#ffffff", "#ffa94d", "#b197fc"
+    ];
+
+    function launchMegaConfetti(mode = "normal") {
+      const w = confettiCanvas.width;
+      const h = confettiCanvas.height;
+      const waves = mode === "grand" ? 4 : mode === "burst" ? 2 : 1;
+
+      for (let wave = 0; wave < waves; wave++) {
+        setTimeout(() => {
+          const count = mode === "grand" ? 240 : 280;
+          for (let i = 0; i < count; i++) {
+            const spawnType = i % 3;
+            let startX, startY, vx, vy;
+
+            if (spawnType === 0) {
+              startX = Math.random() * w;
+              startY = -20 - Math.random() * 180;
+              vx = (Math.random() - 0.5) * 6;
+              vy = 2.5 + Math.random() * 4.5;
+            } else if (spawnType === 1) {
+              startX = Math.random() * (w * 0.15);
+              startY = h * (0.2 + Math.random() * 0.5);
+              vx = 4 + Math.random() * 11;
+              vy = -6 - Math.random() * 7;
+            } else {
+              startX = w - Math.random() * (w * 0.15);
+              startY = h * (0.2 + Math.random() * 0.5);
+              vx = -(4 + Math.random() * 11);
+              vy = -6 - Math.random() * 7;
+            }
+
+            confettiParticles.push({
+              x: startX,
+              y: startY,
+              vx,
+              vy,
+              size: 7 + Math.random() * 9,
+              color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+              rotation: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 0.25,
+              gravity: 0.11 + Math.random() * 0.06,
+              alpha: 1,
+              decay: 0.0038 + Math.random() * 0.0035,
+              shape: i % 4 === 0 ? "circle" : i % 4 === 1 ? "ribbon" : "rect"
+            });
+          }
+
+          if (!confettiAnimId) {
+            animateConfetti();
+          }
+        }, wave * 350);
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.992;
+        p.rotation += p.vRot;
+        p.alpha -= p.decay;
+
+        if (p.alpha > 0) {
+          cCtx.save();
+          cCtx.globalAlpha = Math.max(0, p.alpha);
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rotation);
+          cCtx.fillStyle = p.color;
+
+          if (p.shape === "circle") {
+            cCtx.beginPath();
+            cCtx.arc(0, 0, p.size * 0.55, 0, Math.PI * 2);
+            cCtx.fill();
+          } else if (p.shape === "ribbon") {
+            cCtx.fillRect(-p.size * 0.7, -p.size * 0.22, p.size * 1.4, p.size * 0.44);
+          } else {
+            cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          }
+          cCtx.restore();
+        }
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 50);
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettiAnimId = null;
+      }
+    }
+
+    function playSfxTick(freq = 760, duration = 0.045, volume = 0.085) {
+      if (!sfxEnabled) return;
+      ensureAudioCtx();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.78, now + duration);
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playWinFanfare() {
+      if (!sfxEnabled) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+      notes.forEach((n, idx) => {
+        setTimeout(() => playSfxTick(n, 0.22, 0.11), idx * 90);
+      });
+    }
+
+    const el = {
+      surpriseOverlay: document.getElementById("surpriseOverlay"),
+      startSurpriseBtn: document.getElementById("startSurpriseBtn"),
+      surpriseRevealBtn: document.getElementById("surpriseRevealBtn"),
+      input: document.getElementById("participantsInput"),
+      liveListCounter: document.getElementById("liveListCounter"),
+      inputLiveHint: document.getElementById("inputLiveHint"),
+      poolLiveHint: document.getElementById("poolLiveHint"),
+      totalCount: document.getElementById("totalCount"),
+      nextPrizeStat: document.getElementById("nextPrizeStat"),
+      nextPrizeSub: document.getElementById("nextPrizeSub"),
+      drawnCount: document.getElementById("drawnCount"),
+      drawnSub: document.getElementById("drawnSub"),
+      remainingCount: document.getElementById("remainingCount"),
+      wheelHint: document.getElementById("wheelHint"),
+      wheelPointer: document.getElementById("wheelPointer"),
+      spotlightStatus: document.getElementById("spotlightStatus"),
+      spotlightBox: document.getElementById("spotlightBox"),
+      spotId: document.getElementById("spotId"),
+      spotName: document.getElementById("spotName"),
+      prizeSelect: document.getElementById("prizeSelect"),
+      spinOneBtn: document.getElementById("spinOneBtn"),
+      drawAllBtn: document.getElementById("drawAllBtn"),
+      sfxToggleBtn: document.getElementById("sfxToggleBtn"),
+      fullScreenBtn: document.getElementById("fullScreenBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      loadSampleBtn: document.getElementById("loadSampleBtn"),
+      applyListBtn: document.getElementById("applyListBtn"),
+      exportCsvBtn: document.getElementById("exportCsvBtn"),
+      winnersListSec1: document.getElementById("winnersListSec1"),
+      winnersListSec2: document.getElementById("winnersListSec2"),
+      emptySec1Hint: document.getElementById("emptySec1Hint"),
+      secretWinnersBlock: document.getElementById("secretWinnersBlock"),
+      canvas: document.getElementById("wheelCanvas"),
+      centerSpinCap: document.getElementById("centerSpinCap")
+    };
+    const ctx = el.canvas.getContext("2d");
+
+    const SAMPLE_FIRST_NAMES = [
+      "Aung Kyaw", "Su Su", "Thiri", "Min Khant", "Aye Chan",
+      "Kyaw Zin", "Hnin Pwint", "Zaw Lin", "May Thazin", "Htet Aung",
+      "Ei Mon", "Yan Naing", "Nandar", "Pyae Phyo", "Khin Myat",
+      "Hein Htet", "Wai Yan", "Shwe Yee", "Kaung Set", "Zin Mar"
+    ];
+
+    const WHEEL_PALETTE = ["#b91c1c", "#15803d", "#b45309", "#1d4ed8", "#9d174d", "#0f766e"];
+
+    function getActivePool() {
+      return phase === "secret" ? poolSecret : poolRegular;
+    }
+
+    function getWonKeysSet() {
+      return phase === "secret" ? wonKeysSecret : wonKeysRegular;
+    }
+
+    function getPendingRemoveSet() {
+      return phase === "secret" ? pendingRemoveKeysSecret : pendingRemoveKeysRegular;
+    }
+
+    function getLastWonStaff() {
+      return phase === "secret" ? lastWonStaffSecret : lastWonStaffRegular;
+    }
+
+    function setLastWonStaff(staff) {
+      if (phase === "secret") {
+        lastWonStaffSecret = staff;
+      } else {
+        lastWonStaffRegular = staff;
+      }
+    }
+
+    // Remove previous winner(s) from the active wheel pool right when starting the next spin
+    function purgePendingWinnersFromWheelPool() {
+      const pending = getPendingRemoveSet();
+      if (pending.size === 0) return;
+
+      if (phase === "secret") {
+        poolSecret = poolSecret.filter(p => !pending.has(p.key));
+      } else {
+        poolRegular = poolRegular.filter(p => !pending.has(p.key));
+      }
+      pending.clear();
+      setLastWonStaff(null);
+      syncLiveInputMetrics();
+      drawWheel();
+    }
+
+    // Eligible candidates that have NOT already won in the current phase
+    function getEligibleCandidates() {
+      const wonSet = getWonKeysSet();
+      return getActivePool().filter(p => !wonSet.has(p.key));
+    }
+
+    function getVisualItems() {
+      const eligible = getEligibleCandidates();
+      const base = eligible.length <= MAX_VISUAL_SLICES
+        ? [...eligible]
+        : eligible.slice(0, MAX_VISUAL_SLICES);
+
+      // Keep the latest winner on the Wheel until the next spin removes them
+      const lastWon = getLastWonStaff();
+      if (lastWon && !base.some(item => item.key === lastWon.key)) {
+        if (base.length >= MAX_VISUAL_SLICES) {
+          base[base.length - 1] = lastWon;
+        } else {
+          base.push(lastWon);
+        }
+      }
+      return base;
+    }
+
+    // Exact slice index currently directly under the top pointer (-Math.PI / 2)
+    function getSliceIndexAtTopPointer(angle, sliceCount) {
+      if (sliceCount <= 0) return 0;
+      const twoPi = Math.PI * 2;
+      const sliceAngle = twoPi / sliceCount;
+      const pointerAngle = (Math.PI * 1.5 - (angle % twoPi) + twoPi) % twoPi;
+      return Math.floor(pointerAngle / sliceAngle) % sliceCount;
+    }
+
+    function getRegularPrizeLabel(num) {
+      return `#${num}`;
+    }
+
+    function getAvailableItemsForActivePhase() {
+      if (phase === "regular") {
+        const nums = [];
+        for (let n = REGULAR_PRIZES_TOTAL; n >= 1; n--) {
+          if (!winnersRegular.has(n)) {
+            nums.push({ key: String(n), label: getRegularPrizeLabel(n), shortLabel: `#${n}` });
+          }
+        }
+        return nums;
+      }
+      if (phase === "secret") {
+        return SMT_SECRET_PRIZES
+          .filter(sp => !winnersSecret.has(sp.id))
+          .map(sp => ({ key: sp.id, label: `🎁 ${sp.title}`, shortLabel: sp.title }));
+      }
+      return [];
+    }
+
+    function refreshPrizeDropdown(preferredKey = null) {
+      const available = getAvailableItemsForActivePhase();
+      const prevVal = preferredKey !== null ? String(preferredKey) : el.prizeSelect.value;
+      el.prizeSelect.innerHTML = "";
+
+      if (available.length === 0) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = phase === "secret"
+          ? "✅ SMT Secret Prizes ၆ ဆုလုံး ပြီးပါပြီ"
+          : "✅ မဲ ၂၃ ဆု ပြည့်ပါပြီ";
+        el.prizeSelect.appendChild(opt);
+        if (phase === "secret") {
+          el.nextPrizeStat.textContent = "DONE";
+          el.nextPrizeSub.textContent = "All Prizes Drawn";
+          el.spinOneBtn.textContent = "🎉 မဲအားလုံး ပြည့်ပါပြီ";
+        }
+        return;
+      }
+
+      available.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.key;
+        opt.textContent = item.label;
+        el.prizeSelect.appendChild(opt);
+      });
+
+      const exists = available.some(it => it.key === prevVal);
+      el.prizeSelect.value = exists ? prevVal : available[0].key;
+      updateSelectedPrizeDisplay();
+    }
+
+    function updateSelectedPrizeDisplay() {
+      const val = el.prizeSelect.value;
+      if (!val) return;
+      if (phase === "regular") {
+        el.nextPrizeStat.textContent = `#${val}`;
+        el.nextPrizeSub.textContent = "#1 to #23";
+        el.spinOneBtn.textContent = `🎡 Wheel လှည့်မည် (မဲ #${val})`;
+      } else if (phase === "secret") {
+        const sp = SMT_SECRET_PRIZES.find(s => s.id === val);
+        el.nextPrizeStat.textContent = "SECRET";
+        el.nextPrizeSub.textContent = sp ? sp.title : "SMT Prize";
+        el.spinOneBtn.textContent = `🎁 Wheel လှည့်မည် (${sp ? sp.title : val})`;
+      }
+    }
+
+    function triggerSurpriseSequence() {
+      phase = "surprise_pending";
+      el.surpriseOverlay.classList.add("show");
+      playWinFanfare();
+      launchMegaConfetti("burst");
+      renderAll();
+    }
+
+    function activateSecretPrizesPhase() {
+      el.surpriseOverlay.classList.remove("show");
+      phase = "secret";
+      poolSecret = [...participants];
+      wonKeysSecret.clear();
+      pendingRemoveKeysSecret.clear();
+      lastWonStaffSecret = null;
+      currentWheelAngle = 0;
+
+      el.spotlightBox.classList.add("winner-active");
+      el.spotName.classList.remove("pulse-winner");
+      el.spotId.textContent = "🎁 SURPRISE! CEO,CFO,COO and SMTs SECRET PRIZES (6 PRIZES)";
+      el.spotName.textContent = "🌟 Ready for Secret Draw!";
+      el.spotlightStatus.textContent = `🎁 Surprise! CEO,CFO,COO and SMTs Secret Prizes ၆ ဆုအတွက် ဝန်ထမ်းအားလုံး (${participants.length} ဦး) Pool ပြန်ဖွင့်ထားပါသည်`;
+
+      el.nextPrizeStat.textContent = "SECRET";
+      el.nextPrizeSub.textContent = "6 SMT Prizes";
+      el.drawAllBtn.textContent = "⚡ Secret Prizes 6 ဆုလုံး ဖောက်မည်";
+
+      refreshPrizeDropdown("SMT-1");
+      launchMegaConfetti("grand");
+      renderAll();
+    }
+
+    function generate100() {
+      const lines = [];
+      for (let i = 1; i <= 100; i++) {
+        const id = `EMP-${String(i).padStart(3, "0")}`;
+        const baseName = SAMPLE_FIRST_NAMES[(i - 1) % SAMPLE_FIRST_NAMES.length];
+        const suffix = Math.ceil(i / SAMPLE_FIRST_NAMES.length);
+        lines.push(`${id}, ${baseName} ${suffix}`);
+      }
+      el.input.value = lines.join("\n");
+    }
+
+    function parseLineToStaff(line, fallbackIndex) {
+      let parts = [];
+      if (line.includes("\t")) {
+        parts = line.split("\t");
+      } else if (line.includes(",")) {
+        parts = line.split(",");
+      } else if (line.includes("|")) {
+        parts = line.split("|");
+      } else if (line.includes(" - ")) {
+        parts = line.split(" - ");
+      } else {
+        return {
+          id: `EMP-${String(fallbackIndex).padStart(3, "0")}`,
+          name: line.trim()
+        };
+      }
+      const id = (parts[0] || `EMP-${String(fallbackIndex).padStart(3, "0")}`).trim();
+      const name = parts.slice(1).join(" ").trim() || id;
+      return { id, name };
+    }
+
+    function parseInputList(rawText = el.input.value) {
+      const rawLines = rawText
+        .split(/\r?\n/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const seen = new Set();
+      const parsed = [];
+      rawLines.forEach((line, idx) => {
+        const staff = parseLineToStaff(line, idx + 1);
+        const uniqueKey = `${staff.id.toLowerCase()}::${staff.name.toLowerCase()}`;
+        if (!seen.has(uniqueKey)) {
+          seen.add(uniqueKey);
+          parsed.push({ ...staff, key: uniqueKey });
+        }
+      });
+      return parsed;
+    }
+
+    function canDrawNow() {
+      const liveParsed = parseInputList(el.input.value);
+      if (isDrawing || liveParsed.length === 0 || participants.length === 0) return false;
+      const eligibleCount = getEligibleCandidates().length;
+      if (phase === "regular") {
+        return eligibleCount > 0 && winnersRegular.size < REGULAR_PRIZES_TOTAL;
+      }
+      if (phase === "secret") {
+        return eligibleCount > 0 && winnersSecret.size < SMT_SECRET_PRIZES.length;
+      }
+      return false;
+    }
+
+    function syncLiveInputMetrics() {
+      const liveParsed = parseInputList(el.input.value);
+      const liveCount = liveParsed.length;
+      const eligibleCount = getEligibleCandidates().length;
+      const lastWon = getLastWonStaff();
+      el.liveListCounter.textContent = `Live Input: ${liveCount} Staff`;
+
+      if (liveCount === 0) {
+        if (winnersRegular.size === 0 && winnersSecret.size === 0) {
+          poolRegular = [];
+          poolSecret = [];
+          participants = [];
+        }
+        el.totalCount.textContent = 0;
+        el.remainingCount.textContent = 0;
+        el.inputLiveHint.textContent = "Empty Staff List (0)";
+        el.poolLiveHint.textContent = "No Staff Available";
+        if (!isDrawing && phase === "regular") {
+          el.spotlightStatus.textContent = "⚠️ Staff list မှာ ဝန်ထမ်းမရှိပါ — မဲဖောက်လို့ မရပါ";
+        }
+      } else {
+        el.totalCount.textContent = liveCount;
+        el.remainingCount.textContent = eligibleCount;
+        el.inputLiveHint.textContent = `Input List (${liveCount} Staff)`;
+        el.poolLiveHint.textContent = lastWon
+          ? `Winner Shown: ${lastWon.id} ${lastWon.name}`
+          : (phase === "secret"
+            ? `Full Staff Pool (${eligibleCount} eligible)`
+            : `Eligible Pool (${eligibleCount} left)`);
+      }
+      updateButtons();
+    }
+
+    function drawWheel() {
+      const width = el.canvas.width;
+      const height = el.canvas.height;
+      const cx = width / 2;
+      const cy = height / 2;
+      const radius = Math.min(cx, cy) - 6;
+
+      ctx.clearRect(0, 0, width, height);
+
+      if (getEligibleCandidates().length === 0 || parseInputList(el.input.value).length === 0) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "#1f3d2f";
+        ctx.fill();
+        ctx.fillStyle = "#f6c453";
+        ctx.font = "bold 18px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NO STAFF IN POOL", cx, cy + 6);
+        return;
+      }
+
+      const visualItems = getVisualItems();
+      const sliceAngle = (Math.PI * 2) / visualItems.length;
+      const lastWon = getLastWonStaff();
+
+      visualItems.forEach((item, i) => {
+        const startAngle = currentWheelAngle + i * sliceAngle;
+        const endAngle = startAngle + sliceAngle;
+        const isCurrentWinnerSlice = !isDrawing && lastWon && item.key === lastWon.key;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = isCurrentWinnerSlice ? "#d97706" : WHEEL_PALETTE[i % WHEEL_PALETTE.length];
+        ctx.fill();
+        ctx.lineWidth = isCurrentWinnerSlice ? 3 : 1.5;
+        ctx.strokeStyle = isCurrentWinnerSlice ? "#fff9db" : "rgba(255, 243, 191, 0.45)";
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(startAngle + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = isCurrentWinnerSlice ? "#fff9db" : "#ffffff";
+        ctx.font = visualItems.length > 24 ? "bold 11px system-ui, sans-serif" : "bold 13px system-ui, sans-serif";
+        const label = isCurrentWinnerSlice ? `★ ${item.id} ${item.name}` : `${item.id} ${item.name}`;
+        const trimmed = label.length > 18 ? `${label.slice(0, 17)}…` : label;
+        ctx.fillText(trimmed, radius - 14, 4);
+        ctx.restore();
+      });
+    }
+
+    function applyParticipants() {
+      participants = parseInputList(el.input.value);
+      poolRegular = [...participants];
+      poolSecret = [...participants];
+      winnersRegular.clear();
+      winnersSecret.clear();
+      wonKeysRegular.clear();
+      wonKeysSecret.clear();
+      pendingRemoveKeysRegular.clear();
+      pendingRemoveKeysSecret.clear();
+      lastWonStaffRegular = null;
+      lastWonStaffSecret = null;
+      phase = "regular";
+      currentWheelAngle = 0;
+
+      el.surpriseOverlay.classList.remove("show");
+      el.secretWinnersBlock.style.display = "none";
+      el.drawAllBtn.textContent = "⚡ ကျန်မဲအားလုံး (#23 → #1) ဖောက်မည်";
+      refreshPrizeDropdown(REGULAR_PRIZES_TOTAL);
+      el.spotlightBox.classList.remove("winner-active", "rolling-tension");
+      el.spotName.classList.remove("pulse-winner");
+      el.spotId.textContent = "CHRISTMAS & NEW YEAR 2026";
+
+      if (participants.length === 0) {
+        el.spotName.textContent = "⚠️ No Staff";
+        el.spotlightStatus.textContent = "⚠️ Staff list မှာ ဝန်ထမ်းစာရင်း ထည့်ပြီးမှ မဲဖောက်နိုင်ပါမည်";
+      } else {
+        el.spotName.textContent = "🎡 Ready to Spin!";
+        el.spotlightStatus.textContent = `ဝန်ထမ်းစာရင်း (${participants.length} ဦး) အသင့်ဖြစ်ပါပြီ — မဲ #${REGULAR_PRIZES_TOTAL} မှ စဖောက်ပါမည်`;
+      }
+      renderAll();
+    }
+
+    function easeOutDramatic(t) {
+      return 1 - Math.pow(1 - t, 5);
+    }
+
+    function kickPointerVisual() {
+      el.wheelPointer.classList.add("tick-kick");
+      clearTimeout(el.wheelPointer._kickTimer);
+      el.wheelPointer._kickTimer = setTimeout(() => {
+        el.wheelPointer.classList.remove("tick-kick");
+      }, 65);
+    }
+
+    function spinWheelToWinner(extraSpinTurns = DRAMATIC_SPIN_TURNS, durationMs = DRAMATIC_SPIN_MS, prizeHeaderText = "") {
+      return new Promise(resolve => {
+        const eligible = getEligibleCandidates();
+        const visualItems = getVisualItems();
+        if (visualItems.length === 0 || eligible.length === 0) {
+          resolve(null);
+          return;
+        }
+
+        const sliceCount = visualItems.length;
+        const sliceAngle = (Math.PI * 2) / sliceCount;
+
+        const eligibleIndices = [];
+        visualItems.forEach((item, idx) => {
+          if (eligible.some(e => e.key === item.key)) {
+            eligibleIndices.push(idx);
+          }
+        });
+        const targetSliceIdx = eligibleIndices[Math.floor(Math.random() * eligibleIndices.length)];
+        const targetSliceCenter = targetSliceIdx * sliceAngle + sliceAngle / 2;
+        const desiredAngleAtTop = -Math.PI / 2 - targetSliceCenter;
+
+        const twoPi = Math.PI * 2;
+        const currentMod = ((currentWheelAngle % twoPi) + twoPi) % twoPi;
+        const desiredMod = ((desiredAngleAtTop % twoPi) + twoPi) % twoPi;
+        let delta = desiredMod - currentMod;
+        if (delta < 0) delta += twoPi;
+
+        const extraSpins = Math.max(6, extraSpinTurns) * twoPi;
+        const startAngle = currentWheelAngle;
+        const finalAngle = startAngle + extraSpins + delta;
+        const startTime = performance.now();
+        let lastTickSegment = -1;
+
+        el.canvas.classList.add("spinning-glow");
+        el.spotlightBox.classList.add("rolling-tension");
+
+        function frame(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / durationMs, 1);
+          const eased = easeOutDramatic(progress);
+          currentWheelAngle = startAngle + (finalAngle - startAngle) * eased;
+
+          const segIndex = getSliceIndexAtTopPointer(currentWheelAngle, sliceCount);
+
+          if (segIndex !== lastTickSegment) {
+            lastTickSegment = segIndex;
+            kickPointerVisual();
+
+            const pitch = progress < 0.65 ? 740 : 540 - (progress - 0.65) * 320;
+            playSfxTick(pitch, progress > 0.75 ? 0.075 : 0.04, 0.09);
+
+            const rollingStaff = visualItems[segIndex];
+            if (rollingStaff && progress < 0.999) {
+              el.spotId.textContent = `${prizeHeaderText} • ${rollingStaff.id}`;
+              el.spotName.textContent = rollingStaff.name;
+            }
+          }
+
+          if (progress > 0.68 && progress < 0.99) {
+            el.spotlightStatus.textContent = "💓 အရှိန်လျှော့နေပါပြီ... ဘယ်သူဖြစ်မလဲ?!";
+          }
+
+          drawWheel();
+
+          if (progress < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            currentWheelAngle = finalAngle;
+            el.canvas.classList.remove("spinning-glow");
+            el.spotlightBox.classList.remove("rolling-tension");
+
+            const exactStoppedIdx = getSliceIndexAtTopPointer(currentWheelAngle, sliceCount);
+            const chosen = visualItems[exactStoppedIdx] || eligible[0];
+            resolve(chosen);
+          }
+        }
+
+        requestAnimationFrame(frame);
+      });
+    }
+
+    async function drawSingleWinner(spinTurns = DRAMATIC_SPIN_TURNS, durationMs = DRAMATIC_SPIN_MS) {
+      startBackground5SongsNonStop();
+      if (phase === "surprise_pending") {
+        el.surpriseOverlay.classList.add("show");
+        return;
+      }
+
+      purgePendingWinnersFromWheelPool();
+
+      if (!canDrawNow()) {
+        el.spotlightStatus.textContent = "⚠️ Staff list မှာ ဝန်ထမ်းမရှိပါ — မဲဖောက်လို့ မရပါ";
+        return;
+      }
+
+      const selectedKey = el.prizeSelect.value;
+      if (!selectedKey) return;
+
+      isDrawing = true;
+      updateButtons();
+      el.spotlightBox.classList.remove("winner-active");
+      el.spotName.classList.remove("pulse-winner");
+
+      if (phase === "regular") {
+        const prizeNum = Number(selectedKey);
+        el.spotId.textContent = `PRIZE #${prizeNum}`;
+        el.spotName.textContent = "Spinning...";
+        el.spotlightStatus.textContent = `🎡 မဲအမှတ် #${prizeNum} အတွက် Wheel စတင်လှည့်နေပါပြီ...`;
+
+        const winner = await spinWheelToWinner(spinTurns, durationMs, `PRIZE #${prizeNum}`);
+        winnersRegular.set(prizeNum, winner);
+        wonKeysRegular.add(winner.key);
+        pendingRemoveKeysRegular.add(winner.key);
+        setLastWonStaff(winner);
+
+        el.spotId.textContent = `🎉 PRIZE #${prizeNum} • ${winner.id}`;
+        el.spotName.textContent = winner.name;
+        el.spotlightBox.classList.add("winner-active");
+        el.spotName.classList.add("pulse-winner");
+        el.spotlightStatus.textContent = `မဲအမှတ် #${prizeNum} ကံထူးရှင် (${winner.id} - ${winner.name}) ထွက်ပေါ်ပါပြီ!`;
+        playWinFanfare();
+        launchMegaConfetti(prizeNum === 1 ? "grand" : prizeNum <= 3 ? "burst" : "normal");
+
+        isDrawing = false;
+        if (winnersRegular.size >= REGULAR_PRIZES_TOTAL) {
+          renderAll();
+          setTimeout(triggerSurpriseSequence, 1500);
+          return;
+        }
+        refreshPrizeDropdown(prizeNum - 1);
+      } else if (phase === "secret") {
+        const spObj = SMT_SECRET_PRIZES.find(s => s.id === selectedKey);
+        const prizeTitle = spObj ? spObj.title : selectedKey;
+        el.spotId.textContent = `🎁 ${prizeTitle.toUpperCase()}`;
+        el.spotName.textContent = "Spinning...";
+        el.spotlightStatus.textContent = `🎡 ${prizeTitle} အတွက် Wheel စတင်လှည့်နေပါပြီ...`;
+
+        const winner = await spinWheelToWinner(spinTurns, durationMs, `🎁 ${prizeTitle}`);
+        winnersSecret.set(selectedKey, winner);
+        wonKeysSecret.add(winner.key);
+        pendingRemoveKeysSecret.add(winner.key);
+        setLastWonStaff(winner);
+
+        el.spotId.textContent = `🌟 ${prizeTitle} • ${winner.id}`;
+        el.spotName.textContent = winner.name;
+        el.spotlightBox.classList.add("winner-active");
+        el.spotName.classList.add("pulse-winner");
+        el.spotlightStatus.textContent = `🎊 ${prizeTitle} ကံထူးရှင် (${winner.id} - ${winner.name}) ထွက်ပေါ်ပါပြီ!`;
+        playWinFanfare();
+        launchMegaConfetti(selectedKey === "SMT-1" ? "grand" : "burst");
+
+        isDrawing = false;
+        refreshPrizeDropdown();
+      }
+
+      renderAll();
+    }
+
+    async function drawRemainingWinners() {
+      startBackground5SongsNonStop();
+      if (phase === "surprise_pending") {
+        el.surpriseOverlay.classList.add("show");
+        return;
+      }
+
+      purgePendingWinnersFromWheelPool();
+
+      if (!canDrawNow()) {
+        el.spotlightStatus.textContent = "⚠️ Staff list မှာ ဝန်ထမ်းမရှိပါ — မဲဖောက်လို့ မရပါ";
+        return;
+      }
+
+      const remainingItems = getAvailableItemsForActivePhase();
+      const needed = Math.min(remainingItems.length, getEligibleCandidates().length);
+      if (needed <= 0) return;
+
+      isDrawing = true;
+      updateButtons();
+      el.spotlightBox.classList.add("winner-active");
+      el.spotName.classList.add("pulse-winner");
+
+      for (let i = 0; i < needed; i++) {
+        purgePendingWinnersFromWheelPool();
+
+        const eligibleNow = getEligibleCandidates();
+        if (parseInputList(el.input.value).length === 0 || eligibleNow.length === 0) break;
+
+        const item = remainingItems[i];
+        currentWheelAngle += 0.85;
+        kickPointerVisual();
+
+        const visualItems = getVisualItems();
+        const stoppedIdx = getSliceIndexAtTopPointer(currentWheelAngle, visualItems.length);
+        const candidate = visualItems[stoppedIdx];
+        const winner = (candidate && eligibleNow.some(e => e.key === candidate.key))
+          ? candidate
+          : eligibleNow[0];
+
+        if (phase === "regular") {
+          const prizeNum = Number(item.key);
+          winnersRegular.set(prizeNum, winner);
+          wonKeysRegular.add(winner.key);
+          pendingRemoveKeysRegular.add(winner.key);
+          setLastWonStaff(winner);
+          el.spotId.textContent = `🎉 PRIZE #${prizeNum} • ${winner.id}`;
+          el.spotName.textContent = winner.name;
+          el.spotlightStatus.textContent = `မဲအမှတ် #${prizeNum} ဖောက်ပြီးပါပြီ (${winnersRegular.size} / ${REGULAR_PRIZES_TOTAL})...`;
+        } else {
+          winnersSecret.set(item.key, winner);
+          wonKeysSecret.add(winner.key);
+          pendingRemoveKeysSecret.add(winner.key);
+          setLastWonStaff(winner);
+          el.spotId.textContent = `🌟 ${item.shortLabel} • ${winner.id}`;
+          el.spotName.textContent = winner.name;
+          el.spotlightStatus.textContent = `${item.shortLabel} ဖောက်ပြီးပါပြီ (${winnersSecret.size} / ${SMT_SECRET_PRIZES.length})...`;
+        }
+
+        drawWheel();
+        playSfxTick(680 + (i % 6) * 40, 0.04, 0.08);
+        renderStatsAndWinners();
+        await new Promise(r => setTimeout(r, 140));
+      }
+
+      playWinFanfare();
+      launchMegaConfetti("grand");
+      isDrawing = false;
+
+      if (phase === "regular" && winnersRegular.size >= REGULAR_PRIZES_TOTAL) {
+        renderAll();
+        setTimeout(triggerSurpriseSequence, 1500);
+        return;
+      }
+
+      el.spotlightStatus.textContent = `🎊 ကံထူးရှင်များ ရွေးချယ်ပြီးပါပြီ!`;
+      refreshPrizeDropdown();
+      renderAll();
+    }
+
+    // --- Touch / Mouse Drag & Tap on Wheel ---
+    let isDraggingWheel = false;
+    let dragLastAngle = 0;
+    let dragMovedDist = 0;
+    let dragVelocity = 0;
+
+    function getPointerAngle(clientX, clientY) {
+      const rect = el.canvas.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      return Math.atan2(clientY - cy, clientX - cx);
+    }
+
+    function handlePointerDown(e) {
+      startBackground5SongsNonStop();
+      if (phase === "surprise_pending") {
+        el.surpriseOverlay.classList.add("show");
+        return;
+      }
+      if (!canDrawNow()) return;
+      const pt = e.touches ? e.touches[0] : e;
+      isDraggingWheel = true;
+      dragMovedDist = 0;
+      dragVelocity = 0;
+      dragLastAngle = getPointerAngle(pt.clientX, pt.clientY);
+    }
+
+    function handlePointerMove(e) {
+      if (!isDraggingWheel || !canDrawNow()) return;
+      const pt = e.touches ? e.touches[0] : e;
+      const ang = getPointerAngle(pt.clientX, pt.clientY);
+      let diff = ang - dragLastAngle;
+      if (diff > Math.PI) diff -= Math.PI * 2;
+      if (diff < -Math.PI) diff += Math.PI * 2;
+
+      dragMovedDist += Math.abs(diff);
+      dragVelocity = diff;
+      currentWheelAngle += diff;
+      dragLastAngle = ang;
+      drawWheel();
+    }
+
+    function handlePointerUp() {
+      if (!isDraggingWheel) return;
+      isDraggingWheel = false;
+      if (!canDrawNow()) return;
+
+      if (dragMovedDist < 0.08) {
+        drawSingleWinner(DRAMATIC_SPIN_TURNS, DRAMATIC_SPIN_MS);
+      } else {
+        const extraTurns = Math.min(13, Math.max(8, Math.round(Math.abs(dragVelocity) * 35)));
+        drawSingleWinner(extraTurns, DRAMATIC_SPIN_MS + 600);
+      }
+    }
+
+    el.canvas.addEventListener("mousedown", handlePointerDown);
+    window.addEventListener("mousemove", handlePointerMove);
+    window.addEventListener("mouseup", handlePointerUp);
+
+    el.canvas.addEventListener("touchstart", handlePointerDown, { passive: true });
+    window.addEventListener("touchmove", handlePointerMove, { passive: true });
+    window.addEventListener("touchend", handlePointerUp);
+
+    el.centerSpinCap.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      if (phase === "surprise_pending") {
+        el.surpriseOverlay.classList.add("show");
+        return;
+      }
+      if (canDrawNow()) drawSingleWinner(DRAMATIC_SPIN_TURNS, DRAMATIC_SPIN_MS);
+    });
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener("fullscreenchange", () => {
+      el.fullScreenBtn.textContent = document.fullscreenElement ? "🖥️ Exit Full Screen" : "🖥️ Full Screen";
+      resizeConfettiCanvas();
+    });
+
+    function exportToCsv() {
+      if (winnersRegular.size === 0 && winnersSecret.size === 0) {
+        alert("မဲဖောက်ထားသည့် ကံထူးရှင် စာရင်း မရှိသေးပါ။");
+        return;
+      }
+      const rows = [["Category", "Prize", "Staff ID", "Employee Name"]];
+
+      const sortedReg = [...winnersRegular.keys()].sort((a, b) => a - b);
+      sortedReg.forEach(prizeNum => {
+        const w = winnersRegular.get(prizeNum);
+        rows.push([
+          "Lucky Draw (#1 to #23)",
+          `#${prizeNum}`,
+          `"${String(w.id).replace(/"/g, '""')}"`,
+          `"${String(w.name).replace(/"/g, '""')}"`
+        ]);
+      });
+
+      SMT_SECRET_PRIZES.forEach(sp => {
+        if (winnersSecret.has(sp.id)) {
+          const w = winnersSecret.get(sp.id);
+          rows.push([
+            "SMT Secret Prizes",
+            `"${sp.title}"`,
+            `"${String(w.id).replace(/"/g, '""')}"`,
+            `"${String(w.name).replace(/"/g, '""')}"`
+          ]);
+        }
+      });
+
+      const csvContent = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `christmas-lucky-draw-winners.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function updateButtons() {
+      const allowed = canDrawNow();
+      el.spinOneBtn.disabled = !allowed;
+      el.drawAllBtn.disabled = !allowed;
+      el.surpriseRevealBtn.style.display = (phase === "surprise_pending" && !isDrawing) ? "inline-block" : "none";
+      el.centerSpinCap.style.opacity = (allowed || phase === "surprise_pending") ? "1" : "0.45";
+      el.centerSpinCap.style.cursor = (allowed || phase === "surprise_pending") ? "pointer" : "not-allowed";
+      el.canvas.classList.toggle("locked", !allowed && phase !== "surprise_pending");
+
+      if (phase === "surprise_pending") {
+        el.wheelHint.textContent = "🎁 Surprise! CEO,CFO,COO and SMT Secret Prizes ၆ ဆု ဖွင့်ရန် 'Secret Prizes ဖွင့်မည်!' ကို နှိပ်ပါ";
+      } else if (allowed) {
+        el.wheelHint.textContent = "👆 Wheel ကို တိုက်ရိုက် နှိပ် (သို့) ဖမ်းဆွဲပြီး လှည့်နိုင်ပါသည်";
+      } else if (parseInputList(el.input.value).length === 0) {
+        el.wheelHint.textContent = "🔒 Staff list မှာ ဝန်ထမ်းမရှိပါ — စာရင်းထည့်ပြီး 'စာရင်း အသုံးပြုမည်' ကို နှိပ်ပါ";
+      } else {
+        el.wheelHint.textContent = "✅ မဲအားလုံး ပြည့်သွားပါပြီ";
+      }
+
+      el.prizeSelect.disabled = isDrawing || !allowed;
+      el.resetBtn.disabled = isDrawing;
+      el.applyListBtn.disabled = isDrawing;
+      el.loadSampleBtn.disabled = isDrawing;
+    }
+
+    function renderStatsAndWinners() {
+      if (phase === "secret") {
+        el.drawnCount.textContent = `${winnersSecret.size} / ${SMT_SECRET_PRIZES.length}`;
+        el.drawnSub.textContent = "SMT Secret Winners";
+      } else {
+        el.drawnCount.textContent = `${winnersRegular.size} / ${REGULAR_PRIZES_TOTAL}`;
+        el.drawnSub.textContent = "Winners Selected";
+      }
+
+      syncLiveInputMetrics();
+
+      el.winnersListSec1.innerHTML = "";
+      el.emptySec1Hint.style.display = winnersRegular.size === 0 ? "block" : "none";
+      const sortedReg = [...winnersRegular.keys()].sort((a, b) => a - b);
+      sortedReg.forEach(prizeNum => {
+        const w = winnersRegular.get(prizeNum);
+        const div = document.createElement("div");
+        div.className = "winner-item";
+        div.innerHTML = `
+          <span class="winner-rank">#${prizeNum}</span>
+          <div class="winner-info">
+            <span class="winner-id">${w.id}</span>
+            <span class="winner-name" title="${w.id} - ${w.name}">${w.name}</span>
+          </div>
+        `;
+        el.winnersListSec1.appendChild(div);
+      });
+
+      el.secretWinnersBlock.style.display = winnersSecret.size > 0 ? "block" : "none";
+      el.winnersListSec2.innerHTML = "";
+      SMT_SECRET_PRIZES.forEach(sp => {
+        if (!winnersSecret.has(sp.id)) return;
+        const w = winnersSecret.get(sp.id);
+        const div = document.createElement("div");
+        div.className = "winner-item top-prize";
+        div.innerHTML = `
+          <span class="winner-rank">🎁 ${sp.title}</span>
+          <div class="winner-info">
+            <span class="winner-id">${w.id}</span>
+            <span class="winner-name" title="${sp.title}: ${w.id} - ${w.name}">${w.name}</span>
+          </div>
+        `;
+        el.winnersListSec2.appendChild(div);
+      });
+    }
+
+    function renderAll() {
+      renderStatsAndWinners();
+      drawWheel();
+      updateButtons();
+    }
+
+    function createSnowflakes() {
+      for (let i = 0; i < 24; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+        flake.style.left = `${Math.random() * 100}vw`;
+        flake.style.fontSize = `${10 + Math.random() * 12}px`;
+        flake.style.animationDuration = `${7 + Math.random() * 8}s`;
+        flake.style.animationDelay = `${Math.random() * 6}s`;
+        document.body.appendChild(flake);
+      }
+    }
+
+    el.startSurpriseBtn.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      activateSecretPrizesPhase();
+    });
+
+    el.surpriseRevealBtn.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      activateSecretPrizesPhase();
+    });
+
+    el.input.addEventListener("input", () => {
+      syncLiveInputMetrics();
+      drawWheel();
+    });
+
+    el.prizeSelect.addEventListener("change", updateSelectedPrizeDisplay);
+
+    el.loadSampleBtn.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      generate100();
+      applyParticipants();
+    });
+
+    el.applyListBtn.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      applyParticipants();
+    });
+
+    el.spinOneBtn.addEventListener("click", () => drawSingleWinner(DRAMATIC_SPIN_TURNS, DRAMATIC_SPIN_MS));
+    el.drawAllBtn.addEventListener("click", drawRemainingWinners);
+    el.resetBtn.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      applyParticipants();
+    });
+    el.exportCsvBtn.addEventListener("click", exportToCsv);
+    el.fullScreenBtn.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      toggleFullScreen();
+    });
+
+    el.sfxToggleBtn.addEventListener("click", () => {
+      startBackground5SongsNonStop();
+      sfxEnabled = !sfxEnabled;
+      el.sfxToggleBtn.textContent = sfxEnabled ? "🔔 SFX: ON" : "🔕 SFX: OFF";
+    });
+
+    createSnowflakes();
+    generate100();
+    applyParticipants();
+  </script>
+</body>
+</html>
